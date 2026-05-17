@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>绿色分析化学智能评价系统</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-leaf"></i>
+                    <h1>IGAAS</h1>
+                    <span class="subtitle">绿色分析化学智能评价系统</span>
+                </div>
+                <div class="header-actions">
+                    <button id="export-pdf" class="btn btn-secondary">
+                        <i class="fas fa-file-pdf"></i> 导出PDF
+                    </button>
+                    <button id="export-excel" class="btn btn-secondary">
+                        <i class="fas fa-file-excel"></i> 导出Excel
+                    </button>
+                    <button id="generate-report" class="btn btn-primary">
+                        <i class="fas fa-file-alt"></i> 生成报告
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="left-panel">
+                <div class="panel-header">
+                    <h2><i class="fas fa-sliders-h"></i> 参数配置</h2>
+                </div>
+                
+                <div class="config-section">
+                    <label class="section-label">分析场景</label>
+                    <div class="scenario-selector" id="scenario-selector">
+                    </div>
+                </div>
+
+                <div class="config-section">
+                    <label class="section-label">权重融合系数 α</label>
+                    <div class="slider-container">
+                        <input type="range" id="alpha-slider" min="0" max="1" step="0.1" value="0.6">
+                        <span id="alpha-value">0.6</span>
+                    </div>
+                    <div class="slider-labels">
+                        <span>纯客观(敏感性)</span>
+                        <span>纯主观(AHP)</span>
+                    </div>
+                </div>
+
+                <div class="accordion" id="indicators-accordion">
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <div class="score-display">
+                    <div class="score-ring">
+                        <canvas id="score-ring" class="ring-progress"></canvas>
+                        <div class="score-value">
+                            <span id="final-score">0</span>
+                            <span class="score-unit">分</span>
+                        </div>
+                    </div>
+                    <div class="score-level" id="score-level">待评价</div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3><i class="fas fa-chart-radar"></i> 绿色度雷达图</h3>
+                        </div>
+                        <div class="chart-container" id="radar-chart"></div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3><i class="fas fa-chart-bar"></i> 动态权重分布</h3>
+                        </div>
+                        <div class="chart-container" id="weight-chart"></div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3><i class="fas fa-chart-heatmap"></i> 指标热力图</h3>
+                        </div>
+                        <div class="chart-container" id="heatmap-chart"></div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3><i class="fas fa-chart-line"></i> 场景对比</h3>
+                        </div>
+                        <div class="chart-container" id="comparison-chart"></div>
+                    </div>
+                </div>
+
+                <div class="sub-scores-table">
+                    <div class="table-header">
+                        <h3><i class="fas fa-table"></i> 子指标评分详情</h3>
+                    </div>
+                    <table id="sub-scores">
+                        <thead>
+                            <tr>
+                                <th>指标类别</th>
+                                <th>评分</th>
+                                <th>权重</th>
+                                <th>等级</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

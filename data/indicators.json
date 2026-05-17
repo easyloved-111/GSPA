@@ -1,0 +1,84 @@
+{
+    "categories": [
+        {
+            "id": "sample_collection",
+            "name": "样品采集与保存",
+            "indicators": [
+                {"id": "sample_amount", "name": "样品用量", "type": "lower_better", "min": 0, "max": 100, "unit": "mg"},
+                {"id": "preservation_time", "name": "保存时间", "type": "higher_better", "min": 0, "max": 100, "unit": "h"},
+                {"id": "storage_temp", "name": "储存温度", "type": "range_better", "min": -20, "max": 40, "optimal_low": 2, "optimal_high": 8, "unit": "°C"},
+                {"id": "sampling_method", "name": "采样方法", "type": "higher_better", "min": 0, "max": 100, "unit": "评分"}
+            ]
+        },
+        {
+            "id": "reagents_solvents",
+            "name": "试剂与溶剂",
+            "indicators": [
+                {"id": "toxicity", "name": "试剂毒性", "type": "lower_better", "min": 0, "max": 100, "unit": "GHS等级"},
+                {"id": "recyclability", "name": "溶剂可回收率", "type": "higher_better", "min": 0, "max": 100, "unit": "%"},
+                {"id": "usage_amount", "name": "单次使用量", "type": "lower_better", "min": 0, "max": 100, "unit": "mL"},
+                {"id": "derivatization", "name": "衍生化步骤", "type": "lower_better", "min": 0, "max": 5, "unit": "步"}
+            ]
+        },
+        {
+            "id": "energy_consumption",
+            "name": "能源消耗",
+            "indicators": [
+                {"id": "equipment_power", "name": "设备能耗", "type": "lower_better", "min": 0, "max": 1000, "unit": "W"},
+                {"id": "temperature_control", "name": "温控需求", "type": "lower_better", "min": 0, "max": 100, "unit": "评分"},
+                {"id": "energy_source", "name": "能源来源", "type": "higher_better", "min": 0, "max": 100, "unit": "清洁度%"},
+                {"id": "run_time", "name": "运行时间", "type": "lower_better", "min": 0, "max": 100, "unit": "min"}
+            ]
+        },
+        {
+            "id": "waste_management",
+            "name": "废物管理",
+            "indicators": [
+                {"id": "waste_volume", "name": "废液总量", "type": "lower_better", "min": 0, "max": 1000, "unit": "mL"},
+                {"id": "toxic_waste_ratio", "name": "毒性废液比例", "type": "lower_better", "min": 0, "max": 100, "unit": "%"},
+                {"id": "treatment_tech", "name": "处理技术", "type": "higher_better", "min": 0, "max": 100, "unit": "评分"},
+                {"id": "recycling_rate", "name": "废物回收率", "type": "higher_better", "min": 0, "max": 100, "unit": "%"}
+            ]
+        },
+        {
+            "id": "equipment",
+            "name": "仪器与设备",
+            "indicators": [
+                {"id": "portability", "name": "便携性", "type": "higher_better", "min": 0, "max": 100, "unit": "评分"},
+                {"id": "automation", "name": "自动化程度", "type": "higher_better", "min": 0, "max": 100, "unit": "%"},
+                {"id": "lifespan", "name": "设备寿命", "type": "higher_better", "min": 0, "max": 100, "unit": "年"},
+                {"id": "maintenance", "name": "维护成本", "type": "lower_better", "min": 0, "max": 100, "unit": "评分"}
+            ]
+        },
+        {
+            "id": "operation",
+            "name": "操作流程",
+            "indicators": [
+                {"id": "steps_count", "name": "操作步骤数", "type": "lower_better", "min": 0, "max": 50, "unit": "步"},
+                {"id": "complexity", "name": "操作复杂度", "type": "lower_better", "min": 0, "max": 100, "unit": "评分"},
+                {"id": "safety_level", "name": "操作安全性", "type": "higher_better", "min": 0, "max": 100, "unit": "评分"},
+                {"id": "repeatability", "name": "可重复性", "type": "higher_better", "min": 0, "max": 100, "unit": "%"}
+            ]
+        },
+        {
+            "id": "data_analysis",
+            "name": "数据分析与验证",
+            "indicators": [
+                {"id": "accuracy", "name": "分析准确度", "type": "higher_better", "min": 0, "max": 100, "unit": "%"},
+                {"id": "precision", "name": "精密度", "type": "higher_better", "min": 0, "max": 100, "unit": "RSD%"},
+                {"id": "validation_level", "name": "验证水平", "type": "higher_better", "min": 0, "max": 100, "unit": "评分"},
+                {"id": "data_integrity", "name": "数据完整性", "type": "higher_better", "min": 0, "max": 100, "unit": "%"}
+            ]
+        },
+        {
+            "id": "safety_benefit",
+            "name": "安全与效益",
+            "indicators": [
+                {"id": "safety_risk", "name": "安全风险", "type": "lower_better", "min": 0, "max": 100, "unit": "评分"},
+                {"id": "cost_effectiveness", "name": "成本效益", "type": "higher_better", "min": 0, "max": 100, "unit": "评分"},
+                {"id": "environmental_impact", "name": "环境影响", "type": "lower_better", "min": 0, "max": 100, "unit": "评分"},
+                {"id": "compliance", "name": "法规合规性", "type": "higher_better", "min": 0, "max": 100, "unit": "%"}
+            ]
+        }
+    ]
+}
